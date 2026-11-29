@@ -74,6 +74,7 @@ jobs:
         uses: $/.github/actions/image/build
         with:
           build-args: OZONE_RUNNER_IMAGE
+          context: Dockerfile
           platforms: linux/amd64,linux/arm64
           tags: ${{ steps.exists.outputs.tags }}
 
