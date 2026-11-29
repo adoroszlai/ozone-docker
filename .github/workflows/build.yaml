@@ -68,23 +68,18 @@ jobs:
         with:
           image-name: ozone
 
+      - name: Prepare for build
+        if: ${{ steps.exists.outputs.hit == '' }}
+        uses: $/.github/actions/image/prepare-for-build
+        with:
+          platforms: linux/amd64,linux/arm64
+
       - name: Build and push image to GitHub Container Registry
         id: build
         if: ${{ steps.exists.outputs.hit == '' }}
-        uses: $/.github/actions/image/build
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
         with:
           build-args: OZONE_RUNNER_IMAGE
           context: Dockerfile
           platforms: linux/amd64,linux/arm64
-          tags: ${{ steps.exists.outputs.tags }}
-
-      - name: Debug
-        id: debug
-        run: |
-          echo "exists.hit $hit"
-          echo "exists.sha_tag $sha_tag"
-          echo "exists.tags $tags"
-        env:
-          hit: ${{ steps.exists.outputs.hit }}
-          sha_tag: ${{ steps.exists.outputs.sha_tag }}
           tags: ${{ steps.exists.outputs.tags }}

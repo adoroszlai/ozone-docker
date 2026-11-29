@@ -15,25 +15,9 @@
 # limitations under the License.
 #
 
-name: Build and push image to GitHub Container Registry
+name: Prepare for building and pushing image to GitHub Container Registry
 
 inputs:
-  # for docker/build-push-action
-  tags:
-    description: >
-      Tags to add.
-    required: true
-
-  build-args:
-    description: >
-      Optional build arguments to pass.
-    default: ''
-
-  labels:
-    description: >
-      Optional labels to add.
-    default: ''
-
   platforms:
     description: >
       Platforms to build for.
@@ -72,13 +56,3 @@ runs:
         registry: ghcr.io
         username: ${{ github.actor }}
         password: ${{ github.token }}
-
-    - name: Build and push image to GitHub Container Registry
-      id: build
-      uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
-      with:
-        build-args: ${{ inputs.build-args }}
-        labels: ${{ inputs.labels }}
-        platforms: ${{ inputs.platforms }}
-        push: ${{ inputs.push }}
-        tags: ${{ inputs.tags }}
